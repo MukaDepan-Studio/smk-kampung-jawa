@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ channel: 'chrome' });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+await page.goto('http://localhost:8443/', { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(260);
+await page.screenshot({ path: '.shots/loading-260.png' });
+await page.waitForTimeout(1400);
+await page.screenshot({ path: '.shots/loading-after.png' });
+await browser.close();
+console.log('saved loading-260.png and loading-after.png');

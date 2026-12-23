@@ -1,0 +1,77 @@
+/* ------------------------------------------------------------------ */
+/* Sticky pre-footer band.                                             */
+/* Structural CSS lives here so the reveal can be switched off for      */
+/* reduced motion without touching the markup.                         */
+/* ------------------------------------------------------------------ */
+
+.prefooter-band {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  min-height: 56svh;
+  padding-block: clamp(48px, 9vh, 104px);
+  overflow: clip;
+  background: var(--canvas);
+}
+
+.prefooter-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 2.7vw, 40px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vh, 40px);
+}
+
+/* Both lines share one grid cell: the serif motto sits over the ghost
+   wordmark instead of pushing it around. */
+.prefooter-stack {
+  position: relative;
+  display: grid;
+  width: 100%;
+  place-items: center;
+}
+
+.prefooter-word,
+.prefooter-motto {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.prefooter-word {
+  font-family: var(--font-condensed);
+  font-size: clamp(96px, 22vw, 320px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  color: color-mix(in oklab, var(--ink) 8%, transparent);
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 55%, transparent);
+  paint-order: stroke fill;
+}
+
+.prefooter-motto {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 44px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Reduced motion: the band becomes a normal static stack. The content
+   is identical, it just scrolls past instead of pinning. */
+@media (prefers-reduced-motion: reduce) {
+  .prefooter-band {
+    position: relative;
+    top: auto;
+  }
+}

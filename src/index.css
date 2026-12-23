@@ -1,0 +1,294 @@
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* Semantic tokens — light is the default, .dark flips the surfaces.   */
+/* Brand, gold and red never change.                                   */
+/* ------------------------------------------------------------------ */
+:root {
+  --canvas: #fbf4ec;
+  --canvas-warm: #f6e9da;
+  --surface: #fffdfa;
+  --ink: #1a1510;
+  --ink-soft: #4a4038;
+  --muted: #6f6153;
+  --line: #e4d6c6;
+  --line-strong: #cdb9a4;
+
+  --brand: #366927;
+  --brand-deep: #24471a;
+  --brand-soft: #e8efe2;
+  --gold: #f8b90a;
+  --gold-soft: #fdf0c9;
+  /* Gold that passes AA as text on cream. `--gold` is for fills and rules. */
+  --gold-ink: #8a6500;
+  /* Text placed on a gold fill. Never flips with the theme. */
+  --on-gold: #1a1510;
+  --red: #bd1b19;
+
+  --chart-1: #366927;
+  --chart-2: #f8b90a;
+  --chart-3: #bd1b19;
+  --chart-4: #2e6e6b;
+  --chart-5: #a9713f;
+
+  --ring: var(--gold-ink);
+}
+
+.dark {
+  --canvas: #12180f;
+  --canvas-warm: #1b2416;
+  --surface: #222d1c;
+  --ink: #f7eee2;
+  --ink-soft: #d8ccbd;
+  --muted: #a79b8a;
+  --line: #33402b;
+  --line-strong: #4a5a3f;
+  --brand-soft: #22301c;
+  --ring: var(--gold);
+  /* In dark, gold text is the bright gold; the ochre is a light-mode value. */
+  --gold-ink: #f8b90a;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-warm: var(--canvas-warm);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-on-gold: var(--on-gold);
+  --color-red: var(--red);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* shadcn contract — the lanyard component depends on these names */
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--brand);
+  --color-primary-foreground: #fffdfa;
+  --color-secondary: var(--brand-soft);
+  --color-secondary-foreground: var(--brand-deep);
+  --color-accent: var(--gold-soft);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--red);
+  --color-destructive-foreground: #fffdfa;
+  /* `muted` is the muted *text* colour here; `subtle` is the muted surface. */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted);
+  --color-subtle: var(--canvas-warm);
+  --color-subtle-foreground: var(--ink-soft);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--ring);
+
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-media: 4px;
+  --radius-card: 4px;
+  --radius-input: 6px;
+
+  --ease-brand: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-brand: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-brand: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-inout-brand: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --shadow-paper: 0 1px 0 rgb(26 21 16 / 0.04), 0 8px 24px -12px rgb(26 21 16 / 0.18);
+  --shadow-lift: 0 2px 0 rgb(26 21 16 / 0.04), 0 24px 60px -24px rgb(26 21 16 / 0.28);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: #1a1510;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  /* Fixed belt navbar: anchored sections need breathing room. */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 3px solid var(--canvas);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 2.7vw, 40px);
+  }
+
+  .display-condensed {
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .display-serif {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .eyebrow {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--line);
+  }
+
+  .section-y {
+    padding-block: clamp(96px, 12vh, 160px);
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-brand);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

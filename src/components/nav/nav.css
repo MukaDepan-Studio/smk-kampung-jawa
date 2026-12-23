@@ -1,0 +1,594 @@
+/* ------------------------------------------------------------------ */
+/* W2 — the belt navbar.                                              */
+/* Structural CSS lives here; values mirror plans/design-system.md §6.1 */
+/* and only reference tokens from src/index.css.                       */
+/* ------------------------------------------------------------------ */
+
+.belt-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  height: 80px;
+  padding-inline: clamp(12px, 2vw, 24px);
+  pointer-events: none;
+}
+
+.belt-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  pointer-events: none;
+}
+
+.belt-pill {
+  position: absolute;
+  inset-inline: 0;
+  top: 8px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(10px, 1.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--canvas) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  /* --shadow-1 from the design system */
+  box-shadow: 0 1px 0 rgb(26 21 16 / 0.04), 0 8px 24px -12px rgb(26 21 16 / 0.18);
+  transition:
+    height 0.45s var(--ease-brand),
+    box-shadow 0.45s var(--ease-brand),
+    background-color 0.5s var(--ease-brand);
+  pointer-events: auto;
+}
+
+.belt-header[data-scrolled='true'] .belt-pill {
+  height: 56px;
+  /* --shadow-2 from the design system */
+  box-shadow: 0 2px 0 rgb(26 21 16 / 0.04), 0 24px 60px -24px rgb(26 21 16 / 0.28);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+
+/* ---- desktop nav ------------------------------------------------- */
+
+.belt-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 96px 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.belt-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.belt-group--left {
+  justify-content: flex-end;
+}
+
+.belt-group--right {
+  justify-content: flex-start;
+}
+
+.belt-gap {
+  display: block;
+}
+
+.belt-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.belt-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s var(--ease-in-brand);
+}
+
+.belt-link:hover {
+  color: var(--gold);
+}
+
+.belt-link[data-active='true'] {
+  color: var(--ink);
+}
+
+.belt-link:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+
+.belt-link__caret {
+  width: 9px;
+  height: 9px;
+  transition: transform 0.3s var(--ease-brand);
+}
+
+.belt-item[data-open='true'] .belt-link__caret {
+  transform: rotate(180deg);
+}
+
+/* the motion-trail indicator */
+.belt-trail {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gold) 20%, transparent);
+  pointer-events: none;
+  will-change: transform, width;
+  transition:
+    transform 0.5s var(--ease-brand),
+    width 0.5s var(--ease-brand),
+    opacity 0.3s var(--ease-brand);
+}
+
+/* ---- right-side actions ------------------------------------------ */
+
+.belt-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.belt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease-in-brand),
+    border-color 0.25s var(--ease-in-brand),
+    box-shadow 0.25s var(--ease-in-brand);
+}
+
+.belt-icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.belt-icon-btn:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+
+.belt-profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  transition:
+    color 0.25s var(--ease-in-brand),
+    border-color 0.25s var(--ease-in-brand),
+    box-shadow 0.25s var(--ease-in-brand);
+}
+
+.belt-profile:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* sun / moon crossfade */
+.belt-theme-icon {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.belt-theme-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 17px;
+  height: 17px;
+  transition:
+    opacity 0.4s var(--ease-brand),
+    transform 0.5s var(--ease-brand);
+}
+
+.belt-theme-icon svg[data-show='false'] {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+
+.belt-theme-icon svg[data-show='true'] {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ---- medallion ---------------------------------------------------- */
+
+.belt-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  /* the badge keeps a cream plate in both themes — the crest needs a
+     light ground, exactly like the printed logo. */
+  background: #fbf4ec;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 4px var(--canvas),
+    0 1px 0 rgb(26 21 16 / 0.04),
+    0 10px 26px -14px rgb(26 21 16 / 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition: box-shadow 0.4s var(--ease-brand);
+}
+
+.belt-medallion img {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.belt-medallion:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 4px;
+}
+
+/* ---- dropdown ----------------------------------------------------- */
+
+.belt-menu {
+  position: absolute;
+  top: calc(100% + 30px);
+  right: 0;
+  z-index: 20;
+  width: 268px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 2px 0 rgb(26 21 16 / 0.04), 0 24px 60px -24px rgb(26 21 16 / 0.28);
+  animation: belt-menu-in 0.24s var(--ease-brand) both;
+}
+
+/* invisible bridge so the pointer can cross the gap */
+.belt-menu::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -34px;
+  height: 34px;
+}
+
+.belt-menu__link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s var(--ease-in-brand);
+}
+
+.belt-menu__link:hover,
+.belt-menu__link:focus-visible {
+  background: color-mix(in oklab, var(--gold) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--gold-ink);
+  outline: none;
+}
+
+.belt-menu__label {
+  display: block;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.belt-menu__desc {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+@keyframes belt-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- mobile bar --------------------------------------------------- */
+
+.belt-mobile {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.belt-burger {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.belt-burger span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease-brand);
+}
+
+.belt-burger:hover span:first-child {
+  transform: translateX(-2px);
+}
+
+.belt-burger:hover span:last-child {
+  transform: translateX(2px);
+}
+
+/* ---- mobile overlay ----------------------------------------------- */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 4vw, 28px) clamp(20px, 2.7vw, 40px) calc(24px + env(safe-area-inset-bottom));
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  animation: mobile-menu-fade 0.3s var(--ease-brand) both;
+}
+
+.mobile-menu__top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-menu__brand {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  background: #fbf4ec;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--canvas), 0 8px 22px -14px rgb(26 21 16 / 0.4);
+}
+
+.mobile-menu__brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(24px, 6vh, 56px);
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.6vh, 8px);
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: clamp(40px, 12vw, 72px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  animation: mobile-menu-link-in 0.55s var(--ease-brand) both;
+}
+
+.mobile-menu__link:hover {
+  color: var(--brand);
+}
+
+.dark .mobile-menu__link:hover {
+  color: var(--gold);
+}
+
+.mobile-menu__index {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.mobile-menu__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 10px 44px;
+}
+
+.mobile-menu__sub a {
+  font-family: var(--font-condensed);
+  font-weight: 500;
+  font-size: clamp(18px, 4.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s var(--ease-in-brand);
+}
+
+.mobile-menu__sub a:hover {
+  color: var(--gold);
+}
+
+.mobile-menu__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mobile-menu__admin {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--gold);
+  /* ink on gold in both themes — --ink flips in dark and would vanish */
+  color: #1a1510;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes mobile-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-menu-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- breakpoints -------------------------------------------------- */
+
+@media (max-width: 899.98px) {
+  .belt-nav {
+    display: none;
+  }
+
+  .belt-mobile {
+    display: flex;
+  }
+}
+
+@media (min-width: 900px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* ---- reduced motion ----------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .belt-pill,
+  .belt-trail,
+  .belt-theme-icon svg,
+  .belt-medallion {
+    transition: none;
+  }
+
+  .belt-menu {
+    animation: none;
+  }
+
+  .mobile-menu {
+    animation: none;
+  }
+
+  .mobile-menu__link {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dark .belt-link:focus-visible,
+.dark .belt-icon-btn:focus-visible,
+.dark .belt-medallion:focus-visible {
+  outline-color: var(--gold);
+}
+
+.dark .belt-menu__link:hover,
+.dark .belt-menu__link:focus-visible {
+  box-shadow: inset 2px 0 0 var(--gold);
+}

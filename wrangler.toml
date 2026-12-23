@@ -1,0 +1,49 @@
+# SMKKJ API Worker.
+# Replace every PLACEHOLDER value before the first remote deploy:
+#   wrangler d1 create smkkj
+#   wrangler r2 bucket create smkkj-media
+#   wrangler kv namespace create CACHE
+# Secrets (never in this file):
+#   wrangler secret put SEED_ADMIN_EMAIL
+#   wrangler secret put SEED_ADMIN_PASSWORD
+#   wrangler secret put SESSION_SECRET
+#   wrangler secret put IC_HASH_PEPPER
+
+name = "smkkj-api"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[dev]
+port = 8787
+local_protocol = "http"
+
+[vars]
+# Comma separated origins allowed by CORS. Add the Pages preview/production host
+# here (or override per environment) before launch.
+ALLOWED_ORIGIN = "http://localhost:8443"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "smkkj"
+# PLACEHOLDER — replace with the id printed by `wrangler d1 create smkkj`.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "smkkj-media"
+# PLACEHOLDER — the R2 preview bucket for the preview environment.
+preview_bucket_name = "smkkj-media-preview"
+
+[[kv_namespaces]]
+binding = "CACHE"
+# PLACEHOLDER — replace with the id printed by `wrangler kv namespace create CACHE`.
+id = "00000000000000000000000000000000"
+# PLACEHOLDER — preview namespace id.
+preview_id = "00000000000000000000000000000001"
+
+[observability]
+enabled = true
+head_sampling_rate = 1

@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Monolith — Creative Portfolio Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Daytime Sky (Default Light Mode) */
+      --bg-canvas: #edf3f8;
+      --grid-line: rgba(26, 54, 93, 0.05);
+      --radial-highlight: rgba(255, 255, 255, 0.85);
+
+      --nav-bg: rgba(255, 255, 255, 0.72);
+      --nav-border: rgba(30, 58, 102, 0.1);
+      --nav-shadow: 0 18px 38px rgba(32, 60, 100, 0.1), 0 6px 16px rgba(32, 60, 100, 0.06);
+      --nav-scrolled-shadow: 0 14px 30px rgba(32, 60, 100, 0.14), 0 4px 10px rgba(32, 60, 100, 0.08);
+
+      --pill-indicator: rgba(20, 50, 90, 0.06);
+      --pill-indicator-active: rgba(20, 50, 90, 0.1);
+
+      --text-main: rgba(18, 30, 49, 0.75);
+      --text-active: #0c192c;
+      --text-muted: rgba(18, 30, 49, 0.55);
+      --text-heading: #0c192c;
+
+      --card-bg: rgba(255, 255, 255, 0.55);
+      --card-border: rgba(30, 58, 102, 0.08);
+      --card-hover-bg: rgba(255, 255, 255, 0.82);
+      --card-hover-border: rgba(30, 58, 102, 0.16);
+
+      --logo-bg: #0c192c;
+      --logo-icon: #edf3f8;
+
+      --accent-pill: #1a4980;
+      --accent-pill-text: #ffffff;
+      --terminal-bg: rgba(240, 246, 252, 0.85);
+
+      --nav-width-desktop: 620px;
+      --nav-height-desktop: 58px;
+      --ease-monolith: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #070d18;
+      --grid-line: rgba(99, 140, 210, 0.065);
+      --radial-highlight: rgba(20, 40, 75, 0.35);
+
+      --nav-bg: rgba(11, 21, 38, 0.82);
+      --nav-border: rgba(147, 197, 253, 0.12);
+      --nav-shadow: 0 20px 45px rgba(2, 6, 14, 0.45), 0 8px 20px rgba(2, 6, 14, 0.3);
+      --nav-scrolled-shadow: 0 16px 36px rgba(2, 6, 14, 0.55), 0 6px 14px rgba(2, 6, 14, 0.35);
+
+      --pill-indicator: rgba(255, 255, 255, 0.08);
+      --pill-indicator-active: rgba(255, 255, 255, 0.14);
+
+      --text-main: rgba(226, 232, 240, 0.75);
+      --text-active: #ffffff;
+      --text-muted: rgba(148, 163, 184, 0.7);
+      --text-heading: #f8fafc;
+
+      --card-bg: rgba(15, 28, 50, 0.55);
+      --card-border: rgba(147, 197, 253, 0.08);
+      --card-hover-bg: rgba(20, 36, 64, 0.65);
+      --card-hover-border: rgba(147, 197, 253, 0.18);
+
+      --logo-bg: #e2e8f0;
+      --logo-icon: #070d18;
+
+      --accent-pill: #93c5fd;
+      --accent-pill-text: #070d18;
+      --terminal-bg: rgba(10, 18, 32, 0.9);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #070d18;
+      --grid-line: rgba(99, 140, 210, 0.065);
+      --radial-highlight: rgba(20, 40, 75, 0.35);
+
+      --nav-bg: rgba(11, 21, 38, 0.82);
+      --nav-border: rgba(147, 197, 253, 0.12);
+      --nav-shadow: 0 20px 45px rgba(2, 6, 14, 0.45), 0 8px 20px rgba(2, 6, 14, 0.3);
+      --nav-scrolled-shadow: 0 16px 36px rgba(2, 6, 14, 0.55), 0 6px 14px rgba(2, 6, 14, 0.35);
+
+      --pill-indicator: rgba(255, 255, 255, 0.08);
+      --pill-indicator-active: rgba(255, 255, 255, 0.14);
+
+      --text-main: rgba(226, 232, 240, 0.75);
+      --text-active: #ffffff;
+      --text-muted: rgba(148, 163, 184, 0.7);
+      --text-heading: #f8fafc;
+
+      --card-bg: rgba(15, 28, 50, 0.55);
+      --card-border: rgba(147, 197, 253, 0.08);
+      --card-hover-bg: rgba(20, 36, 64, 0.65);
+      --card-hover-border: rgba(147, 197, 253, 0.18);
+
+      --logo-bg: #e2e8f0;
+      --logo-icon: #070d18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 450ms ease, color 450ms ease;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      background-image: 
+        radial-gradient(circle at 50% 0%, var(--radial-highlight) 0%, transparent 68%),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 72px 72px, 72px 72px;
+      background-position: center top, center top, center top;
+      transition: background-color 450ms ease, background-image 450ms ease;
+    }
+
+    .nav-wrapper {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: min(var(--nav-width-desktop), calc(100vw - 24px));
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-ambient-bob {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      animation: ambientFloat 6.2s ease-in-out infinite;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      max-width: var(--nav-width-desktop);
+      height: var(--nav-height-desktop);
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--nav-border);
+      box-shadow: var(--nav-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      user-select: none;
+      isolation: isolate;
+      opacity: 0;
+      transform: scale(0.94);
+      width: 180px;
+      transition:
+        opacity 820ms var(--ease-monolith),
+        transform 820ms var(--ease-monolith),
+        width 820ms var(--ease-monolith),
+        max-width 820ms var(--ease-monolith),
+        height 320ms var(--ease-monolith),
+        background-color 450ms ease,
+        border-color 450ms ease,
+        box-shadow 360ms ease;
+    }
+
+    .navbar.is-ready {
+      opacity: 1;
+      transform: scale(1);
+      width: 100%;
+    }
+
+    .navbar.is-scrolled {
+      height: 52px;
+      box-shadow: var(--nav-scrolled-shadow);
+      transform: scale(0.985);
+    }
+
+    .logo-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--logo-bg);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      z-index: 10;
+      text-decoration: none;
+      transition: transform 240ms var(--ease-monolith), background-color 400ms ease;
+      will-change: transform;
+    }
+
+    .logo-button:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      transition: transform 380ms var(--ease-monolith);
+    }
+
+    .logo-svg path,
+    .logo-svg circle {
+      stroke: var(--logo-icon);
+      fill: var(--logo-icon);
+      transition: stroke 400ms ease, fill 400ms ease;
+    }
+
+    .logo-svg path {
+      fill: none;
+    }
+
+    .logo-button:hover .logo-svg {
+      transform: rotate(8deg);
+    }
+
+    .nav-links-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      z-index: 5;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--pill-indicator);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-50%) translate3d(0, 0, 0);
+      transform-origin: center center;
+      transition:
+        transform 320ms var(--ease-monolith),
+        width 320ms var(--ease-monolith),
+        opacity 240ms ease,
+        background-color 300ms ease;
+      z-index: 1;
+      will-change: transform, width, opacity;
+    }
+
+    .nav-indicator.has-active {
+      background: var(--pill-indicator-active);
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 999px;
+      white-space: nowrap;
+      position: relative;
+      transition: color 240ms ease;
+      outline: none;
+      will-change: transform;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-current {
+      color: var(--text-active);
+    }
+
+    .sky-toggle {
+      position: relative;
+      width: 62px;
+      height: 30px;
+      min-width: 62px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      z-index: 10;
+      background: linear-gradient(145deg, #4aa6ee 0%, #76bcf6 100%);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12), 0 2px 5px rgba(0, 0, 0, 0.08);
+      transition: transform 240ms var(--ease-monolith), background 500ms ease, border-color 400ms ease, box-shadow 300ms ease;
+      will-change: transform;
+    }
+
+    .sky-toggle:hover {
+      transform: scale(1.04);
+    }
+
+    .sky-toggle:active {
+      transform: scale(0.96);
+    }
+
+    /* Night sky state for toggle */
+    [data-theme="dark"] .sky-toggle {
+      background: linear-gradient(145deg, #101932 0%, #1c2b50 100%);
+      border-color: rgba(147, 197, 253, 0.25);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Celestial orb (Sun transforms into Moon) */
+    .sky-celestial {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffcc00;
+      box-shadow: 0 0 8px rgba(255, 204, 0, 0.7);
+      transition: transform 520ms cubic-bezier(0.34, 1.4, 0.64, 1), background-color 500ms ease, box-shadow 500ms ease;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .sky-celestial {
+      transform: translateX(32px);
+      background: #eef2ff;
+      box-shadow: 0 0 10px rgba(238, 242, 255, 0.65);
+    }
+
+    /* Moon craters revealed in Night Mode */
+    .moon-crater {
+      position: absolute;
+      border-radius: 50%;
+      background: #cbd5e1;
+      opacity: 0;
+      transition: opacity 400ms ease 120ms;
+    }
+
+    .moon-crater--1 {
+      width: 5px;
+      height: 5px;
+      top: 4px;
+      left: 5px;
+    }
+
+    .moon-crater--2 {
+      width: 3.5px;
+      height: 3.5px;
+      bottom: 4px;
+      left: 10px;
+    }
+
+    .moon-crater--3 {
+      width: 2.5px;
+      height: 2.5px;
+      top: 10px;
+      right: 4px;
+    }
+
+    [data-theme="dark"] .moon-crater {
+      opacity: 0.85;
+    }
+
+    /* Daytime clouds */
+    .sky-clouds {
+      position: absolute;
+      bottom: -3px;
+      right: 4px;
+      width: 34px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 520ms var(--ease-monolith), opacity 450ms ease;
+    }
+
+    .cloud-puff {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.92;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .cloud-puff--1 {
+      width: 15px;
+      height: 15px;
+      bottom: 2px;
+      right: 12px;
+    }
+
+    .cloud-puff--2 {
+      width: 20px;
+      height: 20px;
+      bottom: 2px;
+      right: 2px;
+    }
+
+    .cloud-puff--3 {
+      width: 12px;
+      height: 12px;
+      bottom: 2px;
+      right: 20px;
+    }
+
+    [data-theme="dark"] .sky-clouds {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+
+    /* Night stars layer */
+    .sky-stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 450ms ease 100ms;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .star--1 {
+      width: 2px;
+      height: 2px;
+      top: 6px;
+      left: 8px;
+      box-shadow: 0 0 3px #ffffff;
+      animation: starTwinkle 3s ease-in-out infinite alternate;
+    }
+
+    .star--2 {
+      width: 2.5px;
+      height: 2.5px;
+      top: 15px;
+      left: 17px;
+      box-shadow: 0 0 4px #ffffff;
+      animation: starTwinkle 2.4s ease-in-out infinite alternate 0.6s;
+    }
+
+    .star--3 {
+      width: 1.5px;
+      height: 1.5px;
+      top: 7px;
+      left: 26px;
+      animation: starTwinkle 3.2s ease-in-out infinite alternate 1.2s;
+    }
+
+    [data-theme="dark"] .sky-stars {
+      opacity: 1;
+    }
+
+    .logo-button:focus-visible,
+    .nav-link:focus-visible,
+    .sky-toggle:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 3px;
+    }
+
+    @keyframes starTwinkle {
+      0% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes ambientFloat {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-1.5px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .viewport-canvas {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 160px 24px 120px;
+    }
+
+    .hero-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 72vh;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-meta {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 450ms ease;
+    }
+
+    .hero-meta::before,
+    .hero-meta::after {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 1px;
+      background: var(--text-muted);
+      opacity: 0.4;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 6.5vw, 76px);
+      font-weight: 350;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-heading);
+      max-width: 860px;
+      margin-bottom: 28px;
+      transition: color 450ms ease;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--text-muted);
+      font-weight: 350;
+      transition: color 450ms ease;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      max-width: 490px;
+      margin-bottom: 48px;
+      font-weight: 400;
+      transition: color 450ms ease;
+    }
+
+    .editorial-section {
+      padding: 110px 0;
+      border-top: 1px solid var(--card-border);
+      transition: border-color 450ms ease;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--text-heading);
+      transition: color 450ms ease;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 450ms ease;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .editorial-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+      transition: border-color 260ms ease, background-color 260ms ease, transform 240ms ease;
+    }
+
+    .editorial-card:hover {
+      background: var(--card-hover-bg);
+      border-color: var(--card-hover-border);
+      transform: translateY(-2px);
+    }
+
+    .card-num {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 28px;
+      transition: color 450ms ease;
+    }
+
+    .card-heading {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+      transition: color 450ms ease;
+    }
+
+    .card-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-main);
+      font-weight: 400;
+      transition: color 450ms ease;
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .audio-voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      border-radius: 999px;
+      background: var(--card-hover-bg);
+      border: 1px solid var(--card-hover-border);
+      color: var(--text-heading);
+      cursor: pointer;
+      transition: all 240ms ease;
+      user-select: none;
+    }
+
+    .audio-voice-btn:hover {
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .audio-voice-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .audio-wave-icon {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 10px;
+    }
+
+    .wave-bar {
+      width: 2px;
+      height: 100%;
+      background: currentColor;
+      border-radius: 1px;
+      transform-origin: bottom;
+    }
+
+    .audio-voice-btn.is-playing .wave-bar:nth-child(1) { animation: wavePulse 0.7s infinite alternate ease-in-out; }
+    .audio-voice-btn.is-playing .wave-bar:nth-child(2) { animation: wavePulse 0.9s infinite alternate ease-in-out 0.2s; }
+    .audio-voice-btn.is-playing .wave-bar:nth-child(3) { animation: wavePulse 0.6s infinite alternate ease-in-out 0.4s; }
+
+    @keyframes wavePulse {
+      0% { transform: scaleY(0.3); }
+      100% { transform: scaleY(1); }
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 30px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .studio-prompt-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .studio-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-canvas);
+      color: var(--text-heading);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 200ms ease;
+    }
+
+    .studio-input:focus {
+      border-color: var(--accent-pill);
+    }
+
+    .studio-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+      border: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 200ms ease, transform 200ms ease;
+      white-space: nowrap;
+    }
+
+    .studio-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .studio-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .preset-chip {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--text-main);
+      color: var(--text-heading);
+    }
+
+    .sandbox-stage {
+      background: var(--bg-canvas);
+      border: 1px dashed var(--card-border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kinetic-monolith {
+      width: 54px;
+      height: 54px;
+      background: var(--logo-bg);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--logo-icon);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .kinetic-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .terminal-history {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-right: 4px;
+    }
+
+    .terminal-bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .terminal-bubble--user {
+      align-self: flex-end;
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+      max-width: 85%;
+    }
+
+    .terminal-bubble--ai {
+      align-self: flex-start;
+      background: var(--bg-canvas);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      max-width: 95%;
+    }
+
+    .terminal-bubble--ai code {
+      background: rgba(120, 120, 120, 0.12);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrapper {
+        top: 14px;
+        width: calc(100vw - 20px);
+      }
+
+      .navbar {
+        height: 52px;
+        padding: 0 10px;
+      }
+
+      .logo-button {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+      }
+
+      .logo-svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .nav-links-track {
+        gap: 0;
+      }
+
+      .nav-link {
+        padding: 6px 8px;
+        font-size: 10.5px;
+      }
+
+      .sky-toggle {
+        width: 54px;
+        min-width: 54px;
+        height: 28px;
+      }
+
+      .sky-celestial {
+        width: 20px;
+        height: 20px;
+        top: 3px;
+        left: 3px;
+      }
+
+      [data-theme="dark"] .sky-celestial {
+        transform: translateX(26px);
+      }
+
+      .viewport-canvas {
+        padding-top: 120px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .nav-link {
+        padding: 6px 5px;
+        font-size: 9.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-ambient-bob {
+        animation: none !important;
+      }
+      .star--1, .star--2, .star--3 {
+        animation: none !important;
+      }
+      .navbar,
+      .nav-indicator,
+      .logo-button,
+      .sky-toggle,
+      .sky-celestial,
+      .sky-clouds,
+      .sky-stars,
+      .nav-link,
+      .editorial-card,
+      html, body {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav-wrapper" role="banner">
+    <div class="nav-ambient-bob">
+      <nav class="navbar" id="floating-monolith" aria-label="Primary navigation">
+        
+        <!-- Far Left Monogram Logo -->
+        <a href="#hero" class="logo-button js-magnetic" aria-label="Home monogram identifier">
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 18V6L12 13.5L19 6V18" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="18" r="1.2" />
+          </svg>
+        </a>
+
+        <!-- Center Interactive Links with Moving Capsule Pill -->
+        <ul class="nav-links-track" id="nav-track" role="menubar">
+          <div class="nav-indicator" id="nav-indicator" aria-hidden="true"></div>
+          
+          <li class="nav-item" role="none">
+            <a href="#work" class="nav-link js-nav-link js-magnetic" role="menuitem" data-section="work">Work</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#about" class="nav-link js-nav-link js-magnetic" role="menuitem" data-section="about">About</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#studio" class="nav-link js-nav-link js-magnetic" role="menuitem" data-section="studio">Studio AI</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#playground" class="nav-link js-nav-link js-magnetic" role="menuitem" data-section="playground">Playground</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#resources" class="nav-link js-nav-link js-magnetic" role="menuitem" data-section="resources">Resources</a>
+          </li>
+        </ul>
+
+        <!-- Far Right Animated Sky Mode Toggle -->
+        <button
+          type="button"
+          class="sky-toggle js-magnetic"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to Night Sky Mode"
+        >
+          <!-- Stars layer (Night) -->
+          <div class="sky-stars" aria-hidden="true">
+            <span class="star star--1"></span>
+            <span class="star star--2"></span>
+            <span class="star star--3"></span>
+          </div>
+
+          <!-- Celestial Sun/Moon -->
+          <div class="sky-celestial" aria-hidden="true">
+            <span class="moon-crater moon-crater--1"></span>
+            <span class="moon-crater moon-crater--2"></span>
+            <span class="moon-crater moon-crater--3"></span>
+          </div>
+
+          <!-- Soft clouds layer (Day) -->
+          <div class="sky-clouds" aria-hidden="true">
+            <span class="cloud-puff cloud-puff--3"></span>
+            <span class="cloud-puff cloud-puff--1"></span>
+            <span class="cloud-puff cloud-puff--2"></span>
+          </div>
+        </button>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="viewport-canvas">
+    
+    <!-- Hero Showcase Section -->
+    <section class="hero-container" id="hero">
+      <div class="hero-meta">Interface Design &amp; Architecture</div>
+      <h1 class="hero-title">
+        The quiet presence of <em>deliberate form</em> and restrained kinetics.
+      </h1>
+      <p class="hero-desc">
+        A bespoke single-capsule navigation architecture engineered with sub-pixel magnetic tracking, responsive shared hover transitions, and dual-sky ambient atmospheres.
+      </p>
+    </section>
+
+    <!-- Work Section -->
+    <section class="editorial-section" id="work">
+      <div class="section-header">
+        <h2 class="section-title">Selected Work</h2>
+        <span class="section-tag">Archive 2024–2026</span>
+      </div>
+      <div class="cards-grid">
+        <article class="editorial-card">
+          <div class="card-num">01 / ARCHITECTURE</div>
+          <h3 class="card-heading">Kanso Engine</h3>
+          <p class="card-text">Ultra-low latency audio processing workstation with custom canvas visualizers and spatial layout trees.</p>
+          <div class="card-footer">
+            <span class="section-tag">Audio Synthesis</span>
+            <button class="audio-voice-btn js-curator-btn" data-project="Kanso Engine" data-context="High-speed WebAudio engine with zero-garbage collection DSP nodes.">
+              <span class="audio-wave-icon"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>
+              <span>Listen Note</span>
+            </button>
+          </div>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">02 / INTERACTION</div>
+          <h3 class="card-heading">Aperture Type</h3>
+          <p class="card-text">Parametric variable font playground rendering geometric stem weights under micro-gestural velocity.</p>
+          <div class="card-footer">
+            <span class="section-tag">Variable Typo</span>
+            <button class="audio-voice-btn js-curator-btn" data-project="Aperture Type" data-context="Dynamic stem weights calculated against mouse acceleration curves.">
+              <span class="audio-wave-icon"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>
+              <span>Listen Note</span>
+            </button>
+          </div>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">03 / SYSTEMS</div>
+          <h3 class="card-heading">Obsidian OS</h3>
+          <p class="card-text">A distraction-free executive workspace built around monolithic geometry and tactile key-chords.</p>
+          <div class="card-footer">
+            <span class="section-tag">Monolith UX</span>
+            <button class="audio-voice-btn js-curator-btn" data-project="Obsidian OS" data-context="Keyboard-first operating environment designed for cognitive clarity.">
+              <span class="audio-wave-icon"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>
+              <span>Listen Note</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="studio">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Studio AI &amp; Generative Lab</h2>
+          <span class="section-tag">Grounded with Gemini 3 Flash &amp; Flash TTS</span>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Tool 1: Kinetic Synthesizer via Gemini Structured Output -->
+        <div class="studio-panel">
+          <div class="card-num">EXPERIMENT 01 // KINETIC SYNTHESIZER</div>
+          <h3 class="card-heading">Natural Language Motion Synthesizer</h3>
+          <p class="card-text" style="margin-bottom: 16px;">
+            Describe an interaction sensation (e.g. <em>"weightless liquid snap"</em> or <em>"dense magnetic damping"</em>). Gemini translates it into pure parametric cubic-bezier curves and spring timings.
+          </p>
+
+          <div class="preset-pills">
+            <button type="button" class="preset-chip js-kinetic-preset" data-vibe="Silky inertial glide with zero friction">Silky Inertia</button>
+            <button type="button" class="preset-chip js-kinetic-preset" data-vibe="Hyper-tactile magnetic camera shutter click">Magnetic Click</button>
+            <button type="button" class="preset-chip js-kinetic-preset" data-vibe="Slow atmospheric zero-gravity planetary float">Cosmic Float</button>
+          </div>
+
+          <div class="studio-prompt-group">
+            <input type="text" id="kinetic-input" class="studio-input" placeholder="e.g. Whispering brushed aluminum snap..." />
+            <button type="button" id="kinetic-submit" class="studio-btn">Synthesize</button>
+          </div>
+
+          <div class="sandbox-stage">
+            <div class="kinetic-monolith" id="kinetic-box" title="Click to test synthesized kinetics">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div class="kinetic-meta" id="kinetic-readout">
+              bezier: cubic-bezier(0.22, 1, 0.36, 1)<br/>duration: 600ms — click cube to test
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Architectural Critic Terminal via Gemini 3 Flash -->
+        <div class="studio-panel">
+          <div class="card-num">EXPERIMENT 02 // ARCHITECTURAL DIALOGUE</div>
+          <h3 class="card-heading">Design Critique &amp; System Terminal</h3>
+          <p class="card-text" style="margin-bottom: 16px;">
+            Consult the Monolith's curatorial model on typography hierarchy, sub-pixel physics, or request minimalist UI code snippets.
+          </p>
+
+          <div class="terminal-history" id="terminal-chat">
+            <div class="terminal-bubble terminal-bubble--ai">
+              Monolith Curator online. Inquire about micro-gestures, monochromatic systems, or design restraint.
+            </div>
+          </div>
+
+          <div class="studio-prompt-group">
+            <input type="text" id="terminal-input" class="studio-input" placeholder="Ask about kinetic curves, dark themes, or minimalism..." />
+            <button type="button" id="terminal-submit" class="studio-btn">Inquire</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="editorial-section" id="about">
+      <div class="section-header">
+        <h2 class="section-title">About the Practice</h2>
+        <span class="section-tag">Philosophy &amp; Discipline</span>
+      </div>
+      <div class="cards-grid">
+        <article class="editorial-card">
+          <div class="card-num">PHILOSOPHY</div>
+          <h3 class="card-heading">Radical Restraint</h3>
+          <p class="card-text">Every line, transition, and border must earn its existence through functional utility rather than decorative noise.</p>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">ENGINEERING</div>
+          <h3 class="card-heading">Physical Fidelity</h3>
+          <p class="card-text">Micro-interactions calibrated against spring dampening metrics to generate tangible kinetic presence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Playground Section -->
+    <section class="editorial-section" id="playground">
+      <div class="section-header">
+        <h2 class="section-title">Playground</h2>
+        <span class="section-tag">Experiments &amp; Shaders</span>
+      </div>
+      <div class="cards-grid">
+        <article class="editorial-card">
+          <div class="card-num">001</div>
+          <h3 class="card-heading">Magnetic Flux</h3>
+          <p class="card-text">Vector field deflection algorithm applied to spatial typography anchors.</p>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">002</div>
+          <h3 class="card-heading">Sub-pixel Interpolation</h3>
+          <p class="card-text">Testing fluid boundary constraints without triggering GPU texture distortion.</p>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">003</div>
+          <h3 class="card-heading">Monochrome Shader</h3>
+          <p class="card-text">Grain generation simulating 35mm panchromatic film response on high-density displays.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="editorial-section" id="resources">
+      <div class="section-header">
+        <h2 class="section-title">Resources</h2>
+        <span class="section-tag">Guides &amp; Toolkits</span>
+      </div>
+      <div class="cards-grid">
+        <article class="editorial-card">
+          <div class="card-num">REFERENCE</div>
+          <h3 class="card-heading">Kinetic Timing Curves</h3>
+          <p class="card-text">A catalog of custom bezier profiles designed to eliminate mechanical jerk in web navigation.</p>
+        </article>
+        <article class="editorial-card">
+          <div class="card-num">CHECKLIST</div>
+          <h3 class="card-heading">Accessible Minimal UI</h3>
+          <p class="card-text">Preserving 100% WCAG AA conformance when developing understated, low-contrast design systems.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const navbar = document.getElementById("floating-monolith");
+      const track = document.getElementById("nav-track");
+      const indicator = document.getElementById("nav-indicator");
+      const navLinks = Array.from(document.querySelectorAll(".js-nav-link"));
+      const magneticElements = Array.from(document.querySelectorAll(".js-magnetic"));
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const sections = Array.from(document.querySelectorAll("section[id]"));
+
+      let currentActiveLink = null;
+      let isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ─── THEME CONTROLLER WITH NULL DEFENSES (DEFAULT: LIGHT MODE) ───
+      const THEME_STORAGE_KEY = "portfolio_sky_theme";
+      const THEME_LIGHT = "light";
+      const THEME_DARK = "dark";
+
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved === THEME_DARK || saved === THEME_LIGHT) {
+            return saved;
+          }
+        } catch (e) {
+          // localStorage access safeguard
+        }
+        return THEME_LIGHT;
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === THEME_DARK;
+        if (isDark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute("aria-checked", isDark ? "true" : "false");
+          themeToggleBtn.setAttribute(
+            "aria-label",
+            isDark ? "Switch to Light Mode" : "Switch to Night Sky Mode"
+          );
+        }
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? THEME_DARK : THEME_LIGHT;
+        const next = current === THEME_DARK ? THEME_LIGHT : THEME_DARK;
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch (e) {
+          // Safe storage write
+        }
+      }
+
+      // Initialize theme on run
+      applyTheme(getInitialTheme());
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", toggleTheme);
+      }
+
+      window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+        isReducedMotion = e.matches;
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            if (navbar) {
+              navbar.classList.add("is-ready");
+            }
+          }, 80);
+        });
+      });
+
+      // Immediate fallback if DOM is already ready
+      if (document.readyState === "complete" || document.readyState === "interactive") {
+        setTimeout(() => {
+          if (navbar) {
+            navbar.classList.add("is-ready");
+          }
+        }, 80);
+      }
+
+      function moveIndicatorTo(element, isHover = false) {
+        if (!element || !track || !indicator) return;
+
+        const trackRect = track.getBoundingClientRect();
+        const elemRect = element.getBoundingClientRect();
+
+        const offsetLeft = elemRect.left - trackRect.left;
+        const width = elemRect.width;
+
+        indicator.style.width = `${width}px`;
+        indicator.style.transform = `translateY(-50%) translate3d(${offsetLeft}px, 0, 0)`;
+        indicator.style.opacity = "1";
+
+        if (isHover) {
+          indicator.classList.remove("has-active");
+        } else {
+          indicator.classList.add("has-active");
+        }
+      }
+
+      function resetIndicator() {
+        if (currentActiveLink) {
+          moveIndicatorTo(currentActiveLink, false);
+        } else if (indicator) {
+          indicator.style.opacity = "0";
+        }
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          moveIndicatorTo(link, true);
+        });
+
+        link.addEventListener("focus", () => {
+          moveIndicatorTo(link, true);
+        });
+
+        link.addEventListener("click", () => {
+          navLinks.forEach((l) => l.classList.remove("is-current"));
+          link.classList.add("is-current");
+          currentActiveLink = link;
+          moveIndicatorTo(link, false);
+        });
+      });
+
+      if (track) {
+        track.addEventListener("mouseleave", () => {
+          resetIndicator();
+        });
+
+        track.addEventListener("focusout", (e) => {
+          if (!track.contains(e.relatedTarget)) {
+            resetIndicator();
+          }
+        });
+      }
+
+      magneticElements.forEach((el) => {
+        el.addEventListener("mousemove", (e) => {
+          if (isReducedMotion) return;
+
+          const rect = el.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          const deltaX = (e.clientX - centerX) * 0.12;
+          const deltaY = (e.clientY - centerY) * 0.12;
+
+          const clampedX = Math.max(-2, Math.min(2, deltaX));
+          const clampedY = Math.max(-2, Math.min(2, deltaY));
+
+          el.style.transform = `translate(${clampedX}px, ${clampedY}px)`;
+        });
+
+        el.addEventListener("mouseleave", () => {
+          el.style.transform = "";
+        });
+
+        el.addEventListener("blur", () => {
+          el.style.transform = "";
+        });
+      });
+
+      let ticking = false;
+
+      function updateNavbarOnScroll() {
+        const scrollY = window.scrollY;
+
+        if (navbar) {
+          if (scrollY > 60) {
+            navbar.classList.add("is-scrolled");
+          } else {
+            navbar.classList.remove("is-scrolled");
+          }
+        }
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(updateNavbarOnScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      const sectionObserverOptions = {
+        root: null,
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: 0
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            const correspondingLink = navLinks.find((l) => l.getAttribute("data-section") === id);
+
+            if (correspondingLink) {
+              navLinks.forEach((l) => l.classList.remove("is-current"));
+              correspondingLink.classList.add("is-current");
+              currentActiveLink = correspondingLink;
+
+              if (track && !track.matches(":hover")) {
+                moveIndicatorTo(correspondingLink, false);
+              }
+            } else if (id === "hero") {
+              navLinks.forEach((l) => l.classList.remove("is-current"));
+              currentActiveLink = null;
+              if (track && !track.matches(":hover") && indicator) {
+                indicator.style.opacity = "0";
+              }
+            }
+          }
+        });
+      }, sectionObserverOptions);
+
+      sections.forEach((sec) => sectionObserver.observe(sec));
+
+      window.addEventListener("resize", () => {
+        if (currentActiveLink) {
+          moveIndicatorTo(currentActiveLink, false);
+        }
+      });
+
+      const apiKey = ""; // Provided at runtime by Canvas environment
+
+      // ─── UTILITY: PCM 16-BIT AUDIO DECODER & WAV CONTAINER WRITER ───
+      function base64ToArrayBuffer(base64) {
+        const binaryString = window.atob(base64);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes.buffer;
+      }
+
+      function pcmToWav(pcm16Data, sampleRate) {
+        const numChannels = 1;
+        const bitsPerSample = 16;
+        const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+        const blockAlign = numChannels * (bitsPerSample / 8);
+        const dataSize = pcm16Data.byteLength;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        function writeString(v, offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            v.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeString(view, 0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeString(view, 8, "WAVE");
+        writeString(view, 12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM format
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, bitsPerSample, true);
+        writeString(view, 36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const pcmBytes = new Uint8Array(pcm16Data.buffer, pcm16Data.byteOffset, dataSize);
+        new Uint8Array(buffer, 44).set(pcmBytes);
+
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      // ─── 1. CURATORIAL AUDIO NOTES VIA GEMINI 2.5 FLASH TTS ───
+      let currentAudio = null;
+      let activeAudioBtn = null;
+
+      async function playCuratorVoice(projectTitle, projectContext, buttonEl) {
+        if (activeAudioBtn && activeAudioBtn !== buttonEl) {
+          activeAudioBtn.classList.remove("is-playing");
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+          }
+        }
+
+        if (buttonEl.classList.contains("is-playing")) {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+          }
+          buttonEl.classList.remove("is-playing");
+          return;
+        }
+
+        const labelSpan = buttonEl.querySelector("span:not(.audio-wave-icon)");
+        const originalLabel = labelSpan ? labelSpan.textContent : "Listen Note";
+        if (labelSpan) labelSpan.textContent = "Synthesizing...";
+        buttonEl.disabled = true;
+
+        const speechScript = `Project note for ${projectTitle}. ${projectContext} Designed with physical intentionality and typographic quietude.`;
+
+        const payload = {
+          contents: [{
+            parts: [{ text: `Say with calm, cultured, architectural restraint: ${speechScript}` }]
+          }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Charon" }
+              }
+            }
+          }
+        };
+
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.[0];
+          const audioData = part?.inlineData?.data;
+          const mimeType = part?.inlineData?.mimeType;
+
+          if (audioData && mimeType && mimeType.startsWith("audio/")) {
+            const sampleRate = parseInt((mimeType.match(/rate=(\d+)/) || [])[1] || "24000", 10);
+            const pcmBuffer = base64ToArrayBuffer(audioData);
+            const pcm16 = new Int16Array(pcmBuffer);
+            const wavBlob = pcmToWav(pcm16, sampleRate);
+            const audioUrl = URL.createObjectURL(wavBlob);
+
+            currentAudio = new Audio(audioUrl);
+            activeAudioBtn = buttonEl;
+            buttonEl.classList.add("is-playing");
+            if (labelSpan) labelSpan.textContent = "Playing...";
+
+            currentAudio.onended = () => {
+              buttonEl.classList.remove("is-playing");
+              if (labelSpan) labelSpan.textContent = originalLabel;
+              URL.revokeObjectURL(audioUrl);
+              currentAudio = null;
+              activeAudioBtn = null;
+            };
+
+            currentAudio.onerror = () => {
+              buttonEl.classList.remove("is-playing");
+              if (labelSpan) labelSpan.textContent = originalLabel;
+            };
+
+            await currentAudio.play();
+          } else {
+            if (labelSpan) labelSpan.textContent = "Unavailable";
+            setTimeout(() => { if (labelSpan) labelSpan.textContent = originalLabel; }, 2000);
+          }
+        } catch (err) {
+          console.error("TTS Synthesis Error:", err);
+          if (labelSpan) labelSpan.textContent = "Error";
+          setTimeout(() => { if (labelSpan) labelSpan.textContent = originalLabel; }, 2000);
+        } finally {
+          buttonEl.disabled = false;
+        }
+      }
+
+      document.querySelectorAll(".js-curator-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const title = btn.getAttribute("data-project") || "Untitled";
+          const ctx = btn.getAttribute("data-context") || "";
+          playCuratorVoice(title, ctx, btn);
+        });
+      });
+
+      // ─── 2. KINETIC SYNTHESIZER WITH GEMINI 3 FLASH (STRUCTURED JSON) ───
+      const kineticInput = document.getElementById("kinetic-input");
+      const kineticSubmit = document.getElementById("kinetic-submit");
+      const kineticBox = document.getElementById("kinetic-box");
+      const kineticReadout = document.getElementById("kinetic-readout");
+
+      let currentBezier = "cubic-bezier(0.22, 1, 0.36, 1)";
+      let currentDuration = 600;
+      let isToggled = false;
+
+      if (kineticBox) {
+        kineticBox.addEventListener("click", () => {
+          isToggled = !isToggled;
+          kineticBox.style.transition = `transform ${currentDuration}ms ${currentBezier}`;
+          kineticBox.style.transform = isToggled ? "translateX(70px) rotate(14deg) scale(1.12)" : "translateX(0) rotate(0deg) scale(1)";
+        });
+      }
+
+      async function synthesizeKinetics(vibeText) {
+        if (!vibeText || !kineticSubmit) return;
+
+        kineticSubmit.disabled = true;
+        kineticSubmit.textContent = "Synthesizing...";
+
+        const prompt = `Synthesize physical kinetic parameters for this UI motion aesthetic: "${vibeText}". Return appropriate CSS cubic-bezier coordinates, duration in milliseconds between 200 and 1200, and a concise 1-sentence design rationale.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                bezier: { type: "STRING" },
+                durationMs: { type: "NUMBER" },
+                rationale: { type: "STRING" }
+              },
+              required: ["title", "bezier", "durationMs", "rationale"]
+            }
+          },
+          systemInstruction: {
+            parts: [{ text: "You are an elite motion graphics engineer and design technologist. Provide mathematically sound, sophisticated cubic-bezier curves (e.g. cubic-bezier(0.16, 1, 0.3, 1))." }]
+          }
+        };
+
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (jsonText) {
+            const parsed = JSON.parse(jsonText);
+            currentBezier = parsed.bezier || "cubic-bezier(0.22, 1, 0.36, 1)";
+            currentDuration = parsed.durationMs || 500;
+
+            if (kineticReadout) {
+              kineticReadout.innerHTML = `<strong>${parsed.title}</strong><br/><code>${currentBezier}</code> · ${currentDuration}ms<br/><span style="opacity:0.75">${parsed.rationale}</span>`;
+            }
+
+            // Trigger preview bounce
+            isToggled = true;
+            kineticBox.style.transition = `transform ${currentDuration}ms ${currentBezier}`;
+            kineticBox.style.transform = "translateX(70px) rotate(14deg) scale(1.12)";
+            setTimeout(() => {
+              isToggled = false;
+              kineticBox.style.transform = "translateX(0) rotate(0deg) scale(1)";
+            }, currentDuration + 150);
+          }
+        } catch (e) {
+          console.error("Kinetic synthesis error:", e);
+        } finally {
+          kineticSubmit.disabled = false;
+          kineticSubmit.textContent = "Synthesize";
+        }
+      }
+
+      if (kineticSubmit && kineticInput) {
+        kineticSubmit.addEventListener("click", () => synthesizeKinetics(kineticInput.value.trim()));
+        kineticInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") synthesizeKinetics(kineticInput.value.trim());
+        });
+      }
+
+      document.querySelectorAll(".js-kinetic-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const vibe = btn.getAttribute("data-vibe");
+          if (kineticInput) kineticInput.value = vibe;
+          synthesizeKinetics(vibe);
+        });
+      });
+
+      // ─── 3. ARCHITECTURAL CRITIQUE TERMINAL VIA GEMINI 3 FLASH ───
+      const terminalChat = document.getElementById("terminal-chat");
+      const terminalInput = document.getElementById("terminal-input");
+      const terminalSubmit = document.getElementById("terminal-submit");
+
+      const terminalHistory = [];
+
+      async function submitTerminalQuery() {
+        if (!terminalInput || !terminalSubmit || !terminalChat) return;
+        const query = terminalInput.value.trim();
+        if (!query) return;
+
+        // User bubble
+        const userBubble = document.createElement("div");
+        userBubble.className = "terminal-bubble terminal-bubble--user";
+        userBubble.textContent = query;
+        terminalChat.appendChild(userBubble);
+        terminalInput.value = "";
+        terminalChat.scrollTop = terminalChat.scrollHeight;
+
+        // AI thinking bubble
+        const aiBubble = document.createElement("div");
+        aiBubble.className = "terminal-bubble terminal-bubble--ai";
+        aiBubble.textContent = "Reflecting...";
+        terminalChat.appendChild(aiBubble);
+        terminalChat.scrollTop = terminalChat.scrollHeight;
+
+        terminalSubmit.disabled = true;
+
+        terminalHistory.push({ role: "user", parts: [{ text: query }] });
+
+        const payload = {
+          contents: terminalHistory,
+          systemInstruction: {
+            parts: [{ text: "You are the architectural voice of Floating Monolith, an ultra-restrained creative developer portfolio. Respond concisely (under 3 sentences), intellectually rigorous, focused on sub-pixel kinetics, typography, monochrome space, and accessible craftsmanship. Format code using backticks." }]
+          }
+        };
+
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+
+          aiBubble.innerHTML = reply.replace(/`([^`]+)`/g, "<code>$1</code>");
+          terminalHistory.push({ role: "model", parts: [{ text: reply }] });
+        } catch (err) {
+          console.error("Terminal Query Error:", err);
+          aiBubble.textContent = "Error connecting to the Monolith reasoning core.";
+        } finally {
+          terminalSubmit.disabled = false;
+          terminalChat.scrollTop = terminalChat.scrollHeight;
+        }
+      }
+
+      if (terminalSubmit && terminalInput) {
+        terminalSubmit.addEventListener("click", submitTerminalQuery);
+        terminalInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") submitTerminalQuery();
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>

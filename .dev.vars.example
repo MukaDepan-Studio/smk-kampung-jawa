@@ -1,0 +1,9 @@
+# Copy to `.dev.vars` for `wrangler dev`. `.dev.vars` is gitignored.
+# Replace every value before deploying; the real values belong in
+# `wrangler secret put <NAME>`, never in the repo.
+
+SEED_ADMIN_EMAIL=owner@smkkj.example
+SEED_ADMIN_PASSWORD=replace-with-12-characters-min
+SESSION_SECRET=replace-with-32-bytes-of-random-base64
+IC_HASH_PEPPER=replace-with-32-bytes-of-random-base64
+ALLOWED_ORIGIN=http://localhost:8443

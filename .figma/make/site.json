@@ -1,0 +1,18 @@
+{
+  "title": "SMK Kampung Jawa — Ilmu Tonggak Jaya",
+  "description": "Laman rasmi Sekolah Menengah Kebangsaan Kampung Jawa, Klang. Pautan sekolah, dashboard data dan pendaftaran kokurikulum dalam satu tempat.",
+  "language": "ms",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/brand/logo-mark-256.png"
+  },
+  "openGraph": {
+    "image": "/media/school-front.jpg"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
